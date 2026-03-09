@@ -1,0 +1,192 @@
+.galaxy-map-main {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.map-header {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: radial-gradient(circle at center, rgba(0, 242, 255, 0.05) 0%, transparent 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+.map-header h1 {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #fff, var(--accent), #7df9ff);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glowShift 4s ease-in-out infinite;
+}
+
+.map-subtitle {
+  font-size: 1.1rem;
+  color: #b0b0b0;
+}
+
+.map-container {
+  padding: 4rem 2rem;
+  position: relative;
+  min-height: 850px;
+}
+
+.galaxy-view {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  background: radial-gradient(circle at center, rgba(0, 242, 255, 0.03), transparent);
+  border: 2px solid rgba(0, 242, 255, 0.2);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 50px rgba(0, 242, 255, 0.1), inset 0 0 50px rgba(0, 242, 255, 0.05);
+}
+
+.orbit-system {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-path {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.planet-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.planet-icon {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.planet-info-card {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(0, 242, 255, 0.1), rgba(112, 0, 255, 0.1));
+  border: 2px solid var(--accent);
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 400px;
+  width: 90%;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 30px rgba(0, 242, 255, 0.3);
+  z-index: 20;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  transform: scale(1.2);
+}
+
+.info-content {
+  text-align: center;
+}
+
+.info-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.info-content h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #fff;
+}
+
+.info-details p {
+  color: #b0b0b0;
+  margin: 0.8rem 0;
+  font-size: 0.95rem;
+}
+
+.info-details strong {
+  color: var(--accent);
+}
+
+.map-info {
+  padding: 4rem 0 6rem;
+  position: relative;
+  z-index: 2;
+}
+
+.bodies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1.5rem;
+}
+
+.body-card {
+  background: linear-gradient(135deg, rgba(0, 242, 255, 0.08), rgba(112, 0, 255, 0.08));
+  border: 2px solid rgba(0, 242, 255, 0.2);
+  border-radius: 15px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.body-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+  transform: translateY(-8px);
+  background: linear-gradient(135deg, rgba(0, 242, 255, 0.15), rgba(112, 0, 255, 0.15));
+}
+
+.body-icon {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.body-card h3 {
+  font-size: 0.95rem;
+  color: #e0e0e0;
+}
+
+@media (max-width: 768px) {
+  .galaxy-view {
+    aspect-ratio: auto;
+    min-height: 400px;
+  }
+
+  .planet-info-card {
+    position: static;
+    transform: none;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .bodies-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1rem;
+  }
+}

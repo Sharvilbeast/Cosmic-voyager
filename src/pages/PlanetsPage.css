@@ -1,0 +1,132 @@
+.planets-main {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.planets-header {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: radial-gradient(circle at center, rgba(0, 242, 255, 0.05) 0%, transparent 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+.planets-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(112, 0, 255, 0.05), transparent);
+  pointer-events: none;
+}
+
+.planets-header h1 {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #fff, var(--accent), #7df9ff);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glowShift 4s ease-in-out infinite;
+}
+
+.planets-subtitle {
+  font-size: 1.2rem;
+  color: #b0b0b0;
+  margin-bottom: 2.5rem;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.filter-btn {
+  padding: 0.75rem 1.5rem;
+  border: 2px solid rgba(0, 242, 255, 0.3);
+  background: transparent;
+  color: #e0e0e0;
+  border-radius: 50px;
+  font-family: var(--font-orbitron);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--accent), rgba(0, 242, 255, 0.8));
+  color: #000;
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(0, 242, 255, 0.5);
+}
+
+.planets-grid-section {
+  padding: 4rem 0;
+}
+
+.planets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 4rem;
+}
+
+.space-facts {
+  padding: 4rem 0 6rem;
+  position: relative;
+  z-index: 2;
+}
+
+.space-facts .section-title {
+  margin-bottom: 3rem;
+}
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.fact-box {
+  background: linear-gradient(135deg, rgba(0, 242, 255, 0.08), rgba(112, 0, 255, 0.08));
+  border: 2px solid rgba(0, 242, 255, 0.2);
+  border-radius: 15px;
+  padding: 1.8rem;
+  font-size: 1.05rem;
+  color: #e0e0e0;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.fact-box:hover {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, rgba(0, 242, 255, 0.12), rgba(112, 0, 255, 0.12));
+}
+
+@media (max-width: 768px) {
+  .planets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-buttons {
+    gap: 0.75rem;
+  }
+
+  .filter-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+  }
+}
