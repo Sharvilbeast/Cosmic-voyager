@@ -166,9 +166,15 @@
 
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
   margin-bottom: 4rem;
+}
+
+@media (max-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .feature-card {
@@ -242,15 +248,21 @@
 }
 
 .stats {
-  padding: 4rem 0 6rem;
+  padding: 4rem 0 12rem;
   position: relative;
   z-index: 2;
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .stat-box {
@@ -261,6 +273,10 @@
   text-align: center;
   backdrop-filter: blur(10px);
   transition: all 0.3s ease;
+}
+
+.stat-box:nth-child(4) {
+  grid-column: 2 / 3;
 }
 
 .stat-box:hover {

@@ -73,18 +73,24 @@
 }
 
 .planets-grid-section {
-  padding: 4rem 0;
+  padding: 4rem 0 12rem;
 }
 
 .planets-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 2.5rem;
   margin-bottom: 4rem;
 }
 
+@media (max-width: 1024px) {
+  .planets-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .space-facts {
-  padding: 4rem 0 6rem;
+  padding: 4rem 0 12rem;
   position: relative;
   z-index: 2;
 }
@@ -95,8 +101,14 @@
 
 .facts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .facts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .fact-box {

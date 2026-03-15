@@ -133,15 +133,21 @@
 }
 
 .map-info {
-  padding: 4rem 0 6rem;
+  padding: 4rem 0 12rem;
   position: relative;
   z-index: 2;
 }
 
 .bodies-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .bodies-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .body-card {

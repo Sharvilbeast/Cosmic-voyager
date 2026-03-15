@@ -28,14 +28,20 @@
 }
 
 .stats-section {
-  padding: 4rem 0;
+  padding: 4rem 0 12rem;
 }
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
   margin-bottom: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .stat-card {
@@ -47,6 +53,10 @@
   backdrop-filter: blur(10px);
   transition: all 0.3s ease;
   cursor: pointer;
+}
+
+.stat-card:nth-child(4) {
+  grid-column: 2 / 3;
 }
 
 .stat-card:hover {
@@ -186,15 +196,21 @@
 }
 
 .space-agencies {
-  padding: 4rem 0 6rem;
+  padding: 4rem 0 12rem;
   position: relative;
   z-index: 2;
 }
 
 .agencies-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .agencies-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .agency-box {
